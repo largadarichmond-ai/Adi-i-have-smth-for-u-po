@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Adi 🌻💌</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#fff4b8,#ffdce8,#dce8ff);
+}
+
+/* BACKGROUND HEARTS */
+
+.bg-heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:25px;
+    color:rgba(255,80,120,.45);
+    pointer-events:none;
+    animation:float 7s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+    20%{opacity:1;}
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* TITLE */
+
+.title{
+    position:absolute;
+    top:35px;
+    width:100%;
+    text-align:center;
+    color:#754255;
+    z-index:10;
+}
+
+.title h1{
+    font-size:29px;
+}
+
+.title p{
+    margin-top:7px;
+    font-size:14px;
+}
+
+/* BOY */
+
+.character{
+    position:absolute;
+    width:220px;
+    height:390px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-40%);
+    animation:breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe{
+    0%,100%{
+        transform:translate(-50%,-40%);
+    }
+    50%{
+        transform:translate(-50%,calc(-40% - 7px));
+    }
+}
+
+/* HEAD */
+
+.head{
+    position:absolute;
+    width:115px;
+    height:120px;
+    left:53px;
+    top:0;
+    background:#f1bd91;
+    border-radius:48% 48% 45% 45%;
+    z-index:5;
+}
+
+.ear{
+    position:absolute;
+    width:16px;
+    height:27px;
+    top:48px;
+    background:#e6aa80;
+    border-radius:50%;
+    z-index:2;
+}
+
+.ear.left{left:-7px;}
+.ear.right{right:-7px;}
+
+/* HAIR */
+
+.hair{
+    position:absolute;
+    width:121px;
+    height:68px;
+    left:-3px;
+    top:-9px;
+    background:#302521;
+    border-radius:60px 65px 25px 25px;
+    z-index:8;
+}
+
+.hair-part{
+    position:absolute;
+    width:3px;
+    height:38px;
+    left:48px;
+    top:4px;
+    background:#201916;
+    border-radius:5px;
+    transform:rotate(12deg);
+    z-index:10;
+}
+
+.strand{
+    position:absolute;
+    background:#302521;
+    z-index:9;
+    border-radius:5px 20px 15px 15px;
+}
+
+.strand.one{
+    width:28px;
+    height:37px;
+    left:30px;
+    top:28px;
+    transform:rotate(12deg);
+}
+
+.strand.two{
+    width:36px;
+    height:42px;
+    left:49px;
+    top:20px;
+    transform:rotate(-18deg);
+}
+
+.strand.three{
+    width:30px;
+    height:36px;
+    right:8px;
+    top:29px;
+    transform:rotate(-28deg);
+}
+
+/* FACE */
+
+.eye{
+    position:absolute;
+    width:9px;
+    height:12px;
+    top:59px;
+    background:#241b18;
+    border-radius:50%;
+    z-index:12;
+}
+
+.eye.left{left:31px;}
+.eye.right{right:31px;}
+
+.brow{
+    position:absolute;
+    width:22px;
+    height:4px;
+    top:51px;
+    background:#392b27;
+    border-radius:10px;
+    z-index:12;
+}
+
+.brow.left{
+    left:25px;
+    transform:rotate(-5deg);
+}
+
+.brow.right{
+    right:25px;
+    transform:rotate(5deg);
+}
+
+.nose{
+    position:absolute;
+    width:8px;
+    height:14px;
+    left:54px;
+    top:68px;
+    border-right:2px solid #b87959;
+    border-bottom:2px solid #b87959;
+    border-radius:0 0 7px 0;
+    z-index:12;
+}
+
+.mouth{
+    position:absolute;
+    width:22px;
+    height:10px;
+    left:47px;
+    top:86px;
+    border-bottom:3px solid #a4525e;
+    border-radius:50%;
+    z-index:12;
+}
+
+/* BODY */
+
+.neck{
+    position:absolute;
+    width:32px;
+    height:28px;
+    left:95px;
+    top:105px;
+    background:#f1bd91;
+    z-index:2;
+}
+
+.shirt{
+    position:absolute;
+    width:120px;
+    height:130px;
+    left:50px;
+    top:120px;
+    background:#303b63;
+    border-radius:32px 32px 17px 17px;
+    z-index:4;
+}
+
+.shirt:before{
+    content:"";
+    position:absolute;
+    width:35px;
+    height:17px;
+    left:42px;
+    top:0;
+    background:#f1bd91;
+    border-radius:0 0 20px 20px;
+}
+
+/* ARMS */
+
+.arm{
+    position:absolute;
+    width:22px;
+    height:105px;
+    top:130px;
+    background:#f1bd91;
+    border-radius:20px;
+    z-index:2;
+}
+
+.arm.left{
+    left:24px;
+    transform:rotate(35deg);
+}
+
+.arm.right{
+    right:24px;
+    transform:rotate(-35deg);
+}
+
+.hand{
+    position:absolute;
+    width:24px;
+    height:24px;
+    top:216px;
+    background:#f1bd91;
+    border-radius:50%;
+    z-index:5;
+}
+
+.hand.left{left:1px;}
+.hand.right{right:1px;}
+
+/* PANTS */
+
+.leg{
+    position:absolute;
+    width:48px;
+    height:105px;
+    top:245px;
+    background:#536b91;
+    border-radius:12px 12px 20px 20px;
+    z-index:3;
+}
+
+.leg.left{left:55px;}
+.leg.right{right:55px;}
+
+.shoe{
+    position:absolute;
+    width:55px;
+    height:23px;
+    top:343px;
+    background:#252525;
+    border-radius:18px 20px 10px 10px;
+    z-index:5;
+}
+
+.shoe.left{left:38px;}
+.shoe.right{right:38px;}
+
+/* SUNFLOWER */
+
+.sunflower{
+    position:absolute;
+    width:100px;
+    height:150px;
+    left:-88px;
+    top:65px;
+    cursor:pointer;
+    z-index:20;
+    animation:flower 2s ease-in-out infinite;
+}
+
+@keyframes flower{
+    0%,100%{transform:rotate(-5deg);}
+    50%{
+        transform:rotate(6deg) translateY(-5px);
+    }
+}
+
+.flower{
+    position:absolute;
+    width:80px;
+    height:80px;
+    left:10px;
+    top:0;
+}
+
+.petal{
+    position:absolute;
+    width:28px;
+    height:42px;
+    left:26px;
+    top:19px;
+    background:#ffc928;
+    border-radius:50%;
+    transform-origin:14px 22px;
+}
+
+.p1{transform:rotate(0deg) translateY(-23px);}
+.p2{transform:rotate(45deg) translateY(-23px);}
+.p3{transform:rotate(90deg) translateY(-23px);}
+.p4{transform:rotate(135deg) translateY(-23px);}
+.p5{transform:rotate(180deg) translateY(-23px);}
+.p6{transform:rotate(225deg) translateY(-23px);}
+.p7{transform:rotate(270deg) translateY(-23px);}
+.p8{transform:rotate(315deg) translateY(-23px);}
+
+.flower-center{
+    position:absolute;
+    width:38px;
+    height:38px;
+    left:21px;
+    top:21px;
+    background:#704018;
+    border-radius:50%;
+    z-index:2;
+}
+
+.stem{
+    position:absolute;
+    width:7px;
+    height:80px;
+    left:47px;
+    top:70px;
+    background:#438447;
+    border-radius:10px;
+}
+
+.leaf{
+    position:absolute;
+    width:45px;
+    height:22px;
+    left:45px;
+    top:110px;
+    background:#4d914a;
+    border-radius:100% 0;
+    transform:rotate(-20deg);
+}
+
+/* ENVELOPE */
+
+.envelope{
+    position:absolute;
+    width:120px;
+    height:82px;
+    right:-100px;
+    top:95px;
+    background:white;
+    border-radius:7px;
+    cursor:pointer;
+    z-index:20;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+    animation:envelopeMove 2.5s ease-in-out infinite;
+}
+
+@keyframes envelopeMove{
+    0%,100%{transform:rotate(4deg);}
+    50%{
+        transform:rotate(-4deg) translateY(-7px);
+    }
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    border-left:60px solid transparent;
+    border-right:60px solid transparent;
+    border-top:45px solid #f1b2c5;
+}
+
+.envelope:after{
+    content:"♥";
+    position:absolute;
+    left:47px;
+    top:45px;
+    color:#e65b7c;
+    font-size:25px;
+}
+
+/* CLICK ME */
+
+.click{
+    position:absolute;
+    white-space:nowrap;
+    color:#7c4058;
+    font-size:13px;
+    font-weight:bold;
+    animation:pulse 1.2s infinite;
+}
+
+.sunflower .click{
+    left:-10px;
+    top:-35px;
+}
+
+.envelope .click{
+    left:20px;
+    top:-35px;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+        opacity:.7;
+    }
+    50%{
+        transform:scale(1.15);
+        opacity:1;
+    }
+}
+
+/* POPUP */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(40,25,40,.55);
+    backdrop-filter:blur(5px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:100;
+}
+
+.overlay.show{
+    display:flex;
+}
+
+.popup{
+    width:100%;
+    max-width:480px;
+    max-height:80vh;
+    overflow-y:auto;
+    background:rgba(255,255,255,.96);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+    animation:popup .5s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(.5) translateY(50px);
+        opacity:0;
+    }
+    to{
+        transform:scale(1) translateY(0);
+        opacity:1;
+    }
+}
+
+.popup h2{
+    color:#d65b78;
+    margin-bottom:15px;
+}
+
+.popup p{
+    color:#5d4a54;
+    line-height:1.7;
+    font-size:15px;
+    text-align:left;
+}
+
+.close{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:20px;
+    background:#d96a86;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* PETAL BURST */
+
+.burst{
+    position:fixed;
+    width:12px;
+    height:18px;
+    background:#ffc928;
+    border-radius:70% 30%;
+    pointer-events:none;
+    z-index:200;
+    animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0) rotate(0) scale(.5);
+        opacity:1;
+    }
+    to{
+        transform:
+            translate(var(--x),var(--y))
+            rotate(720deg)
+            scale(1.2);
+        opacity:0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .character{
+        transform:translate(-50%,-40%) scale(.78);
+    }
+
+    .title h1{
+        font-size:25px;
+    }
+
+    .title p{
+        font-size:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+
+<div class="bg-heart" style="left:10%;animation-delay:0s;">♥</div>
+<div class="bg-heart" style="left:25%;animation-delay:2s;">♥</div>
+<div class="bg-heart" style="left:45%;animation-delay:1s;">♥</div>
+<div class="bg-heart" style="left:70%;animation-delay:3s;">♥</div>
+<div class="bg-heart" style="left:90%;animation-delay:1.5s;">♥</div>
+
+
+<!-- TITLE -->
+
+<div class="title">
+    <h1>For you, Adi 🌻</h1>
+    <p>I have something for you...</p>
+</div>
+
+
+<!-- BOY -->
+
+<div class="character">
+
+    <div class="head">
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="hair"></div>
+        <div class="hair-part"></div>
+
+        <div class="strand one"></div>
+        <div class="strand two"></div>
+        <div class="strand three"></div>
+
+        <div class="brow left"></div>
+        <div class="brow right"></div>
+
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+
+        <div class="nose"></div>
+        <div class="mouth"></div>
+
+    </div>
+
+    <div class="neck"></div>
+    <div class="shirt"></div>
+
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+
+    <div class="hand left"></div>
+    <div class="hand right"></div>
+
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+
+    <div class="shoe left"></div>
+    <div class="shoe right"></div>
+
+
+    <!-- SUNFLOWER -->
+
+    <div class="sunflower" id="sunflower">
+
+        <span class="click">CLICK ME 🌻</span>
+
+        <div class="flower">
+
+            <div class="petal p1"></div>
+            <div class="petal p2"></div>
+            <div class="petal p3"></div>
+            <div class="petal p4"></div>
+            <div class="petal p5"></div>
+            <div class="petal p6"></div>
+            <div class="petal p7"></div>
+            <div class="petal p8"></div>
+
+            <div class="flower-center"></div>
+
+        </div>
+
+        <div class="stem"></div>
+        <div class="leaf"></div>
+
+    </div>
+
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope" id="envelope">
+
+        <span class="click">CLICK ME 💌</span>
+
+    </div>
+
+</div>
+
+
+<!-- POPUP -->
+
+<div class="overlay" id="overlay">
+
+    <div class="popup">
+
+        <h2 id="popupTitle"></h2>
+
+        <p id="popupMessage"></p>
+
+        <button class="close" onclick="closePopup()">
+            Close 💗
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ELEMENTS */
+
+const overlay = document.getElementById("overlay");
+const popupTitle = document.getElementById("popupTitle");
+const popupMessage = document.getElementById("popupMessage");
+
+
+/* SUNFLOWER */
+
+document.getElementById("sunflower").onclick = function(e){
+
+    e.stopPropagation();
+
+    burst(e.clientX,e.clientY);
+
+    popupTitle.innerHTML = "🌻 Sorry na, Adi";
+
+    popupMessage.innerHTML = `
+        Sorry na po, Adi. 🥺💗
+        Hindi ko naman intention na masaktan ka or
+        mapasama yung loob mo. Gusto ko lang naman
+        maintindihan mo yung point ko.
+
+        <br><br>
+
+        I hope you know na importante ka sa akin
+        and I really don't want us to keep arguing
+        over things.
+
+        <br><br>
+
+        I love you and I'm willing to make things right. 🌻
+    `;
+
+    overlay.classList.add("show");
+};
+
+
+/* ENVELOPE */
+
+document.getElementById("envelope").onclick = function(e){
+
+    e.stopPropagation();
+
+    burst(e.clientX,e.clientY);
+
+    popupTitle.innerHTML = "💌 A Letter For You, Adi";
+
+    popupMessage.innerHTML = `
+
+        Adi, I just want to say sorry. 🥺
+
+        <br><br>
+
+        Sorry kung nitong mga nakaraang araw,
+        parang nawawalan ako ng time para sayo
+        or masyado akong napapadalas sa paglalaro.
+        I know na minsan nararamdaman mo na
+        parang hindi kita nabibigyan ng enough
+        attention, and I’m really sorry if I made
+        you feel that way.
+
+        Hindi ko naman intention na iparamdam
+        sayo na mas priority ko yung laro kesa sayo.
+        I know I could’ve managed my time better,
+        and I’ll try to do better with that kasi
+        ayoko rin na maramdaman mong kailangan
+        mong humingi pa ng time and attention
+        from me.
+
+        <br><br>
+
+        And about naman sa pagiging seloso ko,
+        Adi, gusto ko lang din maging honest sayo.
+        Minsan nagseselos ako kapag may mga bagay
+        na hindi ako comfortable, and I know na
+        hindi ko rin palaging napapakita or
+        nasasabi nang maayos yung nararamdaman ko.
+
+        Hindi ko naman sinasabi to para pagbawalan
+        ka or kontrolin kung sino yung kakausapin mo.
+        Gusto ko lang ipaalam sayo kung ano yung
+        mga bagay na hindi ako comfortable, kasi
+        ayoko rin naman na kinikimkim ko lang tapos
+        bigla na lang tayo mag aaway.
+
+        Sana kapag may ganon, mapag usapan natin
+        nang maayos and maintindihan natin yung
+        side ng isat isa. I’ll also try to handle
+        my jealousy better instead of letting it
+        turn into an argument.
+
+        I just want you to understand where I’m
+        coming from, the same way I want to
+        understand you.
+
+        <br><br>
+
+        I know na sometimes yung mga actions and
+        words ko can hurt you, and I’m really sorry
+        for that. Hindi ko naman gustong maging
+        dahilan kung bakit ka nasasaktan,
+        nag ooverthink, or nalulungkot.
+
+        <br><br>
+
+        About sa mga nangyayari satin, ayoko talaga
+        na nauuwi tayo sa away. Ayoko yung feeling
+        na pareho tayong nasasaktan dahil sa
+        misunderstandings or sa mga bagay na pwede
+        naman sana nating pag usapan nang maayos.
+
+        Hindi ko sinasabi na ikaw lang yung may mali,
+        kasi alam ko rin naman na may mga
+        pagkukulang ako.
+
+        Gusto ko lang sana matutunan natin na kapag
+        may problema, pag usapan natin kaysa hayaan
+        nating lumaki at mas lalo tayong magkasakitan.
+
+        <br><br>
+
+        I know I’m not perfect, and I know na may
+        times na hindi ko nahahandle nang maayos
+        yung mga situations natin.
+
+        Pero I’m trying to understand you better,
+        and I’m trying to become better for us.
+
+        <br><br>
+
+        I don’t want you to think na you’re not
+        important to me. You mean so much to me,
+        and I genuinely care about you.
+
+        Kahit minsan hindi ko maipakita nang maayos,
+        I hope you know na ikaw yung taong
+        ayokong saktan.
+
+        <br><br>
+
+        I love you because of who you are —
+        your personality, your little habits,
+        your sweetness, your pagiging makulit,
+        and even the parts of you that you think
+        are difficult to love.
+
+        I love you as you are, hindi lang kapag
+        okay tayo or kapag walang problema.
+
+        <br><br>
+
+        Gusto kong maayos natin to and I know na
+        hindi sapat yung sorry lang.
+
+        Kaya I want to show you through my actions
+        na sincere ako. I want to listen more,
+        understand you more, and communicate
+        better with you instead of letting small
+        things turn into bigger problems.
+
+        <br><br>
+
+        Hindi ko rin naman ineexpect na magiging
+        okay agad lahat after this.
+
+        I just want you to know na willing akong
+        ayusin yung mga bagay na kailangan kong
+        ayusin sa sarili ko.
+
+        Ayoko na puro salita lang ako. Gusto kong
+        makita mo rin sa actions ko na seryoso ako
+        sa kung anong meron tayo ngayon.
+
+        <br><br>
+
+        I don’t want to lose what we have just
+        because of misunderstandings.
+
+        I want us to fix things together and
+        grow together.
+
+        Hindi naman kailangan perfect tayo,
+        gusto ko lang na kapag may problem,
+        piliin pa rin natin isa’t isa at piliin
+        nating ayusin.
+
+        <br><br>
+
+        I’m really sorry, Adi. I love you, and I
+        hope you know that my intentions for you
+        are genuine.
+
+        Hindi kita mahal dahil lang sa mga good
+        moments natin.
+
+        Mahal kita kahit may times na mahirap,
+        kahit nagkakaroon tayo ng misunderstandings,
+        and even when things aren’t okay between us.
+
+        <br><br>
+
+        I still choose you, and I don’t want to
+        give up on us. 🌻💗
+
+        <br><br>
+
+        — from someone who doesn’t want
+        to give up on you
+
+    `;
+
+    overlay.classList.add("show");
+};
+
+
+/* CLOSE */
+
+function closePopup(){
+    overlay.classList.remove("show");
+}
+
+
+/* PETAL BURST */
+
+function burst(x,y){
+
+    for(let i=0;i<35;i++){
+
+        const petal =
+            document.createElement("div");
+
+        petal.className = "burst";
+
+        petal.style.left = x + "px";
+        petal.style.top = y + "px";
+
+        petal.style.setProperty(
+            "--x",
+            ((Math.random()-.5)*500)+"px"
+        );
+
+        petal.style.setProperty(
+            "--y",
+            ((Math.random()-.5)*500)+"px"
+        );
+
+        document.body.appendChild(petal);
+
+        setTimeout(()=>{
+            petal.remove();
+        },1300);
+    }
+}
+
+
+/* CLICK OUTSIDE */
+
+overlay.onclick = function(e){
+
+    if(e.target === overlay){
+        closePopup();
+    }
+
+};
+
+</script>
+
+</body>
+</html>
